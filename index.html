@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BUFF®'S HIGH ALTITUDE HUNT</title>
+<meta name="description" content="A scavenger hunt on the Leadville 100 expo floor. Complete 4 and return to the BUFF® booth for a prize and a raffle entry.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFY4DK23N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PFY4DK23N9');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:ital,wght@1,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f4f1ec;
+  --card-bg: #ffffff;
+  --text: #111111;
+  --text-muted: #5a5754;
+
+  /* Leadville */
+  --lead-red: #c8102e;
+  --lead-red-deep: #8e0c20;
+
+  /* BUFF */
+  --buff-yellow: #ffaf21;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 460px; margin: 0 auto; padding: 0 16px; }
+
+/* ── TITLE ── */
+.title-block { text-align: center; padding: 30px 0 4px; }
+
+.title-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.eyebrow-logo {
+  width: 62px;
+  height: 62px;
+  border-radius: 6px;
+  display: block;
+}
+
+.title-wrapper { position: relative; display: inline-block; padding-top: 8px; }
+.title-line { display: block; }
+
+.title-main-shadow,
+.title-main {
+  font-family: 'Saira Extra Condensed', sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(56px, 18vw, 88px);
+  line-height: 0.84;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.title-main-shadow {
+  color: rgba(0,0,0,0.07);
+  position: absolute; top: 19px; left: 4px; width: 100%;
+  text-align: center; z-index: 0; pointer-events: none;
+}
+
+.title-main {
+  background: linear-gradient(165deg, var(--buff-yellow) 0%, var(--lead-red) 38%, var(--lead-red-deep) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative; z-index: 1;
+}
+
+.subtitle {
+  font-weight: 400; font-style: italic;
+  font-size: clamp(13px, 3.6vw, 17px);
+  color: var(--text); margin-top: 14px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+.instruction {
+  text-align: center; font-size: 14px; color: var(--text-muted);
+  margin: 16px 0 4px; line-height: 1.45;
+}
+
+/* ── PROGRESS ── */
+.progress-section {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); padding: 10px 0;
+  max-width: 460px; margin: 0 auto;
+}
+
+.progress-text {
+  font-size: 11px; font-weight: 500; color: var(--text-muted);
+  margin-bottom: 5px; text-align: right;
+}
+
+.progress-bar-track {
+  height: 5px; background: rgba(0,0,0,0.08);
+  border-radius: 3px; overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--buff-yellow), var(--lead-red));
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 0%;
+}
+
+/* ── CARDS ── */
+.quest-list { display: flex; flex-direction: column; gap: 10px; padding: 10px 0 140px; }
+
+.quest-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.quest-card:active { transform: scale(0.98); }
+
+.quest-card:focus-visible { outline: 3px solid var(--lead-red); outline-offset: 2px; }
+
+.quest-card.checked { border-color: var(--buff-yellow); background: #fff8ec; }
+
+/* Square checkbox, filled by the BUFF mark */
+.checkbox-square {
+  width: 38px; height: 38px; min-width: 38px;
+  border: 2.5px solid var(--text);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.quest-card.checked .checkbox-square {
+  border-color: var(--buff-yellow);
+  background: var(--buff-yellow);
+  animation: stamp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stamp {
+  0%   { transform: scale(0.5) rotate(-15deg); }
+  60%  { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.checkbox-logo {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0) rotate(-20deg);
+  transition: opacity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quest-card.checked .checkbox-logo {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.quest-label {
+  font-size: 15px; line-height: 1.4; flex: 1;
+  transition: color 0.2s;
+}
+
+.quest-label a {
+  color: var(--lead-red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.quest-card.checked .quest-label { color: var(--text-muted); }
+
+/* ── PRIZE BANNER ── */
+.prize-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 12px; padding-bottom: max(16px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.prize-inner {
+  max-width: 460px; margin: 0 auto;
+  background: var(--lead-red-deep);
+  border-top: 4px solid var(--buff-yellow);
+  border-radius: 14px; padding: 14px 18px; text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.22);
+  transform: translateY(calc(100% + 40px));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+}
+
+.prize-banner.visible .prize-inner { transform: translateY(0); }
+.prize-text { color: #fff; font-weight: 700; font-size: 15px; }
+.prize-sub { color: rgba(255,255,255,0.9); font-size: 12px; margin-top: 2px; }
+
+/* ── CELEBRATION ── */
+.celebration {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+}
+
+.celebration.active { opacity: 1; pointer-events: auto; }
+
+.celebration-card {
+  background: var(--bg); border-radius: 20px;
+  padding: 36px 24px; text-align: center;
+  max-width: 300px; width: 88%;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  transform: scale(0.8);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.celebration.active .celebration-card { transform: scale(1); }
+
+.celebration-logo {
+  width: 80px; height: 80px; margin: 0 auto 12px;
+  animation: spinIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 12px;
+}
+
+@keyframes spinIn {
+  0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.celebration-title {
+  font-family: 'Saira Extra Condensed', sans-serif;
+  font-weight: 800; font-style: italic;
+  font-size: 34px; line-height: 0.9; text-transform: uppercase;
+  background: linear-gradient(120deg, var(--buff-yellow) 0%, var(--lead-red) 45%, var(--lead-red-deep) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.celebration-text {
+  margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.5;
+}
+
+.celebration-btn {
+  margin-top: 18px; padding: 12px 32px;
+  border: none; border-radius: 50px;
+  background: var(--lead-red); color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(200,16,46,0.35);
+  transition: transform 0.2s;
+}
+
+.celebration-btn:active { transform: scale(0.96); }
+
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 250; }
+
+@keyframes cfall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+.reset-btn {
+  display: block; margin: 4px auto 0;
+  padding: 8px 20px;
+  border: 1.5px solid #ccc; border-radius: 50px;
+  background: transparent; color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500; cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="title-block">
+    <div class="title-eyebrow">
+      <img class="eyebrow-logo js-logo" alt="BUFF®">
+    </div>
+    <div class="title-wrapper">
+      <div class="title-main-shadow" aria-hidden="true">
+        <span class="title-line">HIGH</span><span class="title-line">ALTITUDE</span><span class="title-line">HUNT</span>
+      </div>
+      <h1 class="title-main">
+        <span class="title-line">HIGH</span><span class="title-line">ALTITUDE</span><span class="title-line">HUNT</span>
+      </h1>
+    </div>
+    <div class="subtitle">Race Across the Sky Edition</div>
+  </div>
+
+  <div class="instruction">Complete 4 and return to the BUFF® booth for your prize and a raffle entry.</div>
+
+  <div class="progress-section">
+    <div class="progress-text" id="progressText">0 of 4 completed</div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="quest-list" id="questList"></div>
+</div>
+
+<div class="prize-banner" id="prizeBanner">
+  <div class="prize-inner">
+    <div class="prize-text">You've unlocked your prize!</div>
+    <div class="prize-sub">Head to the BUFF® booth to claim it and enter the raffle</div>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <div class="celebration-card">
+    <img class="celebration-logo js-logo" alt="BUFF logo">
+    <div class="celebration-title">Hunt Complete!</div>
+    <div class="celebration-text">You crushed 4 challenges at 10,200 feet.<br>Head to the BUFF® booth for your prize and raffle entry.</div>
+    <button class="celebration-btn" onclick="closeCelebration()">LET'S GO!</button>
+  </div>
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+const LOGO_SRC = 'data:image/png;base64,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';
+document.querySelectorAll('.js-logo').forEach(el => { el.src = LOGO_SRC; });
+const GOAL = 4;
+const ACTIVATION = 'leadville-2026';
+const SK = 'buff-altitude-hunt-v1';
+
+const QUESTS = [
+  { id: 'shokz',         text: 'Take a selfie trying on a pair of Shokz headphones at the Shokz bus' },
+  { id: 'skratch',       text: 'Try 3 Skratch samples and tell the Skratch booth your favorite' },
+  { id: 'lifetime',      text: 'Take a selfie with a Life Time employee' },
+  { id: 'medical',       text: 'Go say thank you to the medical staff' },
+  { id: 'runners-roost', text: 'Tell someone at the Runners Roost tent how much you love BUFF®' },
+  { id: 'tag-ig',        text: 'Follow <a href="https://www.instagram.com/buffofficial/" target="_blank" rel="noopener" onclick="event.stopPropagation()">@buffofficial</a> on Instagram' },
+  { id: 'good-luck',     text: 'Find a runner and tell them to have a great race!' },
+  { id: 'buckle',        text: 'Take a picture with your name on the big belt buckle!' },
+];
+
+let state = (() => {
+  try { const s = localStorage.getItem(SK); if (s) return JSON.parse(s); } catch(e){}
+  return { checked: {} };
+})();
+if (!state.checked) state.checked = {};
+
+const save = () => { try { localStorage.setItem(SK, JSON.stringify(state)); } catch(e){} };
+const count = () => Math.min(Object.values(state.checked).filter(Boolean).length, GOAL);
+
+let celebShown = false;
+
+function toggle(q, card) {
+  state.checked[q.id] = !state.checked[q.id];
+  const on = !!state.checked[q.id];
+
+  card.classList.toggle('checked', on);
+  card.setAttribute('aria-pressed', String(on));
+
+  if (on) {
+    gtag('event', 'quest_item_completed', {
+      quest_item: q.id,
+      items_completed: count(),
+      activation: ACTIVATION
+    });
+  }
+
+  save();
+  updateProgress();
+}
+
+function render() {
+  const list = document.getElementById('questList');
+  list.innerHTML = '';
+
+  QUESTS.forEach(q => {
+    const done = !!state.checked[q.id];
+
+    const card = document.createElement('div');
+    card.className = 'quest-card' + (done ? ' checked' : '');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-pressed', String(done));
+
+    card.innerHTML =
+      '<div class="checkbox-square">' +
+        '<img class="checkbox-logo" src="' + LOGO_SRC + '" alt="">' +
+      '</div>' +
+      '<div class="quest-label">' + q.text + '</div>';
+
+    card.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') return;
+      toggle(q, card);
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'A') return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(q, card); }
+    });
+
+    list.appendChild(card);
+  });
+
+  const rb = document.createElement('button');
+  rb.className = 'reset-btn';
+  rb.textContent = 'Reset Hunt';
+  rb.addEventListener('click', () => {
+    state = { checked: {} };
+    celebShown = false;
+    save();
+    render();
+    updateProgress();
+  });
+  list.appendChild(rb);
+}
+
+function updateProgress() {
+  const c = count();
+  document.getElementById('progressText').textContent = c + ' of ' + GOAL + ' completed';
+  document.getElementById('progressFill').style.width = (c / GOAL) * 100 + '%';
+
+  const b = document.getElementById('prizeBanner');
+  if (c >= GOAL) {
+    b.classList.add('visible');
+    if (!celebShown) {
+      celebShown = true;
+      gtag('event', 'quest_complete', { items_completed: c, activation: ACTIVATION });
+      setTimeout(() => {
+        document.getElementById('celebration').classList.add('active');
+        confetti();
+      }, 350);
+    }
+  } else {
+    b.classList.remove('visible');
+    celebShown = false;
+  }
+}
+
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('active');
+}
+
+function confetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const el = document.getElementById('confetti');
+  el.innerHTML = '';
+  const colors = ['#c8102e','#8e0c20','#ffaf21','#ffffff','#d9d2c5','#f5c95b'];
+
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    const sz = 5 + Math.random() * 8;
+    p.style.cssText =
+      'position:absolute;top:-20px;left:' + (Math.random()*100) + '%;' +
+      'width:' + sz + 'px;height:' + sz + 'px;' +
+      'background:' + colors[Math.floor(Math.random()*colors.length)] + ';' +
+      'border-radius:' + (Math.random() > .5 ? '50%' : '2px') + ';opacity:0;' +
+      'animation:cfall ' + (1.5 + Math.random()*1.5) + 's ' + (Math.random()*0.5) + 's ease-out forwards;';
+    el.appendChild(p);
+  }
+  setTimeout(() => el.innerHTML = '', 4000);
+}
+
+render();
+updateProgress();
+</script>
+
+</body>
+</html>
